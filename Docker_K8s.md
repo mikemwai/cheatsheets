@@ -180,14 +180,15 @@
   kubectl get node --show labels
 ```
   
-- Query the node log:
+- Query the node log/ detailed node info:
 ```sh
   kubectl describe node Nodename
 ```
 
-- Query namespace:
+- Check the namespaces in tbe system:
 ```sh
-  kubectl get ns
+  kubectl get namespace
+  kubectl get pod -n Namespace
 ```
 
 - Query all pods:
@@ -205,7 +206,7 @@
   kubectl get deployment -n Namespace
 ```
 
-- Query the service information:
+- Query the service information/ services in the namespace:
 ```sh
   kubectcl get service -n Namespace
 ```
@@ -215,7 +216,7 @@
   kubectl get pod Podname -n Namespace -o yaml
 ```
 
-- Query the pod resource information:
+- Check the pod resource information/ service system version:
 ```sh
   kubectl describe pod Podname -n Namespace
 ```
@@ -233,4 +234,9 @@
 - Restart the pod:
 ```sh
  kubectl delete -n Namespace Podname
+```
+
+- View the service status:
+```sh
+  kubectl describe service Servicename -n Namespace
 ```
