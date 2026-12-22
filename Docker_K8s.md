@@ -143,5 +143,94 @@
 - Access/ Login the Docker container:
 ```sh
   docker exec -it <container> <command>
-  docker exec -it -n NameSpace Container_Name bash
+  docker exec -itn NameSpace Container_Name bash
+```
+
+---
+
+# Kubernetes
+> - Open-source cluster management and orchestration engine used to manage containerized applications on multiple hosts on the cloud platform. (Micro-PaaS)
+> - Provides management functions for containerized applications such as:
+>   - Resource scheduling
+>   - Deployment and running
+>   - Service discovery
+>   - Capacity expansion
+
+## Core Architecture
+- `Cluster` - Collection of computing, storage, and network resources.
+- `Master node` - Cluster control node responsible for scheduling, management, and control of the entire cluster. (Manages the worker nodes)
+- `Worker node/ Node` - Other nodes in the cluster except the master node. Each is allocated some workloads (containerized apps) by the master node. 
+- `Pod` - Minimum working unit of Kubernetes. Contains one or more related containers. Kubernetes schedules pods as an entity.
+- 
+- Pods can be used in either modes:
+  - `One-container-per-pod (Single-container pod)` - Single container is encapsulated as a pod (Common Kubernetes mode). 
+  - `Multi-container pod` - Encapsulates multiple containers that are closely related & need to share resources in one pod.
+-
+- `Kubelet` - Agent in the worker node.
+- `Kubectl` - Tool.
+
+## Commands
+- Query the node:
+```sh
+  kubectl get node
+```
+
+- Query the node labels:
+```sh
+  kubectl get node --show labels
+```
+  
+- Query the node log:
+```sh
+  kubectl describe node Nodename
+```
+
+- Query namespace:
+```sh
+  kubectl get ns
+```
+
+- Query all pods:
+```sh
+  kubectl get pods -A
+```
+
+- Query all pods including pod and node ip:
+```sh
+  kubectl get pods -Ao wide
+```
+
+- Query the deployment information:
+```sh
+  kubectl get deployment -n Namespace
+```
+
+- Query the service information:
+```sh
+  kubectcl get service -n Namespace
+```
+
+- Query the pod configuration:
+```sh
+  kubectl get pod Podname -n Namespace -o yaml
+```
+
+- Query the pod resource information:
+```sh
+  kubectl describe pod Podname -n Namespace
+```
+
+- Query the pod log:
+```sh
+  kubectl logs Podname -n Namespace
+```
+
+- Access to the pod:
+```sh
+  kubectl exec -itn Namespace Podname bash
+```
+
+- Restart the pod:
+```sh
+ kubectl delete -n Namespace Podname
 ```
