@@ -138,3 +138,10 @@
 ```sh
   docker compose version
 ```
+
+## 4) Docker Process
+- Access/ Login the Docker container:
+```sh
+  docker exec -it <container> <command>
+  docker exec -it -n NameSpace Container_Name bash
+```
